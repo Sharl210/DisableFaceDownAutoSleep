@@ -1,0 +1,24 @@
+#!/sbin/sh
+umask 022
+
+ui_print() {
+  echo "$1"
+}
+
+require_new_magisk() {
+  ui_print "*******************************"
+  ui_print " Please install Magisk v20.4+! "
+  ui_print "*******************************"
+  exit 1
+}
+
+if [ -f /data/adb/magisk/util_functions.sh ]; then
+  . /data/adb/magisk/util_functions.sh
+  [ "$MAGISK_VER_CODE" -lt 20400 ] && require_new_magisk
+  install_module
+  exit 0
+fi
+
+# KernelSU installs modules through ksud and extracts the ZIP directly.
+ui_print "- KernelSU: module.prop and service.sh will be installed directly."
+exit 0

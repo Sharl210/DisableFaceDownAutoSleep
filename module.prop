@@ -1,0 +1,6 @@
+id=disable_face_down_autosleep
+name=禁用朝下自动息屏
+version=v1.0
+versionCode=1
+author=Codex
+description=开机后关闭 FaceDownDetector 的朝下自动息屏逻辑；删除模块并重启即恢复。 | KernelSU 直接安装，兼容 Magisk 安装入口
